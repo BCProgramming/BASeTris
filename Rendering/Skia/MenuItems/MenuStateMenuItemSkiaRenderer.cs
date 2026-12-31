@@ -80,6 +80,7 @@ namespace BASeTris.Rendering.Skia.MenuItems
                 CallRoutine();
             }
         }
+        
 
         public void Render(IStateOwner pOwner, SKCanvas pRenderTarget, MenuStateMenuItem Source, MenuStateMenuItemSkiaDrawData Element)
         {
@@ -451,14 +452,24 @@ namespace BASeTris.Rendering.Skia.MenuItems
                 SKPoint DrawPosition = GetDrawPosition(Element.Bounds, MeasureText, Source.TextAlignment);
                 SKPaint BackPaint = null;
 
+                //todo: we added a key to the menu item to specify a bitmap key, use that and the backgroundcolor if specified instead of painting a background square.
 
-                if (Element.DrawState == MenuStateMenuItem.StateMenuItemState.State_Selected)
-                    BackPaint = new SKPaint() { Color = SKColors.DarkGreen, BlendMode = SKBlendMode.HardLight };
+                if (!String.IsNullOrEmpty(Source.BackgroundImageKey))
+                {
+                    SKImage UseImage = TetrisGame.Imageman.GetSKImage(Source.BackgroundImageKey);
+                    pRenderTarget.DrawImage(UseImage, Element.Bounds);
+                    
+                }
                 else
-                    BackPaint = new SKPaint() { Color = SkiaSharp.Views.Desktop.Extensions.ToSKColor(Source.BackColor) };
-                pRenderTarget.DrawRect(Element.Bounds, BackPaint);
+                {
 
+                    if (Element.DrawState == MenuStateMenuItem.StateMenuItemState.State_Selected)
+                        BackPaint = new SKPaint() { Color = SKColors.DarkGreen, BlendMode = SKBlendMode.HardLight };
+                    else
+                        BackPaint = new SKPaint() { Color = SkiaSharp.Views.Desktop.Extensions.ToSKColor(Source.BackColor) };
+                    pRenderTarget.DrawRect(Element.Bounds, BackPaint);
 
+                }
                 SKPaint ForePaint = null;
                 SKPaint ShadePaint = null;
                 if (Element.DrawState == MenuStateMenuItem.StateMenuItemState.State_Selected)
@@ -468,7 +479,7 @@ namespace BASeTris.Rendering.Skia.MenuItems
 
                 ShadePaint = new SKPaint() { Color = SkiaSharp.Views.Desktop.Extensions.ToSKColor(Source.ShadowColor), TextAlign = SKTextAlign.Center };
 
-
+                    
                 ForePaint.Typeface = useFont.TypeFace;
                 ForePaint.TextSize = (int)(Source.FontSize * pOwner.ScaleFactor);
                 ShadePaint.Typeface = useFont.TypeFace;
@@ -491,7 +502,8 @@ namespace BASeTris.Rendering.Skia.MenuItems
 
                 else if (Element.DrawState == MenuStateMenuItem.StateMenuItemState.State_Selected)
                 {
-                    useStyle.CharacterHandler.SetPositionCalculator(new RotatingPositionCharacterPositionCalculatorSkia());
+                    var selectedpositioncalculator = new JitterCharacterPositionCalculatorSkia();
+                    useStyle.CharacterHandler.SetPositionCalculator(selectedpositioncalculator);
                 }
 
                 

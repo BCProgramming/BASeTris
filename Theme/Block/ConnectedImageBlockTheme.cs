@@ -82,7 +82,7 @@ namespace BASeTris.Theme.Block
     public abstract class ConnectedImageBlockTheme : ConnectedImageLineSeriesBlockThemeBase<BlockColorInformation, SKImage>
     {
 
-        private SKBitmap _UnderlayBitmap;
+        
         public SKImage Underlay { get; init; } //image that will underly all the images. This is designed for when the connected blocks are transclucent and intended to overlay over top of say a texture.
         //new feature "concept". some way to do a color filter replacement, like palettes, instead of forcing colorization with a single color.
         protected CardinalImageSetBlockData Red = new CardinalImageSetBlockData();
@@ -257,22 +257,20 @@ namespace BASeTris.Theme.Block
         }
         private SKImage UnderlayImage(SKImage Result)
         {
-            if (Underlay != null && Result!=null) return TetrisStandardColouredBlockSkiaRenderingHandler.OverlayImages(Underlay, Result);
+            if (Underlay != null && Result!=null) return TetrisStandardColouredBlockSkiaRenderingHandler.OverlayImages(MaximumOverlaySize,Underlay, Result);
             return Result;
                     
         }
         private SKBitmap UnderlayBitmap(SKBitmap Result)
         {
-            if (Underlay != null && Result!=null) return SKBitmap.FromImage(TetrisStandardColouredBlockSkiaRenderingHandler.OverlayImages(Underlay, SKImage.FromBitmap(Result)))??Result;
+            if (Underlay != null && Result!=null) return SKBitmap.FromImage(TetrisStandardColouredBlockSkiaRenderingHandler.OverlayImages(MaximumOverlaySize,Underlay, SKImage.FromBitmap(Result)))??Result;
             return Result;
         }
+        private Size MaximumOverlaySize = new Size(64, 64);
         //TODO: need to fix up the themes for various colours here. Fioxed blocks also stopped working.
         protected override void PrepareThemeData()
         {
-            if (this.GetType() == typeof(ConnectedOverlayTileTheme))
-            {
-                ;
-            }
+           
             if (ThemeDataPrepared) return;
             ThemeDataPrepared = true;
             //  TetrisStandardColouredBlockSkiaRenderingHandler.RecolorImage(getimage, Input);

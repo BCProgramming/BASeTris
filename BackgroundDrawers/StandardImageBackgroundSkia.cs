@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Windows.Forms.VisualStyles;
 using System.Globalization;
 using BASeTris.Rendering.Adapters;
+using BASeTris.Theme;
 
 namespace BASeTris.BackgroundDrawers
 {
@@ -270,19 +271,22 @@ namespace BASeTris.BackgroundDrawers
 
             return _background;
         }
-
-        public static StandardImageBackgroundSkia GetMenuBackgroundDrawer()
+        private static Type[] SeeThroughThemeTypes = new Type[] { typeof(PuyoPopTheme) };
+        public static StandardImageBackgroundSkia GetMenuBackgroundDrawer(bool flSubLayer = false)
         {
             var _Background = new StandardImageBackgroundSkia();
 
 
-            
+            Type chosenThemeType = null;
             var useImage = TetrisGame.Imageman["block_arrangement"];
             SKImage usebg;
             if (true || TetrisGame.StatelessRandomizer.NextDouble() > 0.5)
             {
-                NominoTheme chosen = TetrisGame.Choose<Func<NominoTheme>>(NominoTheme.GetVisualizationThemes())();
-                SKBitmap skb = TetrominoCollageRenderer.GetBackgroundCollage(chosen);
+                NominoTheme chosen = (TetrisGame.StatelessRandomizer.NextDouble() > 0.5)?new PuyoPopTheme():
+                    TetrisGame.Choose<Func<NominoTheme>>(NominoTheme.GetVisualizationThemes())();
+                chosenThemeType = chosen.GetType();
+                //get collage, if our type is a transparent one, we'll want to be see-through, so switch the color to transparent.
+                SKBitmap skb = TetrominoCollageRenderer.GetBackgroundCollage(chosen,400,SeeThroughThemeTypes.Contains(chosenThemeType)?SKColors.Transparent:SKColors.Black);
 
                 Bitmap bmp = SkiaSharp.Views.Desktop.Extensions.ToBitmap(skb);
 
@@ -300,8 +304,18 @@ namespace BASeTris.BackgroundDrawers
                 usebg = SkiaSharp.Views.Desktop.Extensions.ToSKImage(bmp);
             }
 
+            
             _Background.Data = new StandardImageBackgroundDrawSkiaCapsule() { _BackgroundImage = usebg, Movement = new SKPoint(5, 5) };
-            _Background.Data.theFilter = SKColorMatrices.GetFader(0.5f);
+            if (SeeThroughThemeTypes.Contains(chosenThemeType))
+            {
+                _Background.Underlayer = GetMenuBackgroundDrawer();
+                _Background.Underlayer.Data.Scale = 3f;
+                
+            }
+            else
+            {
+                _Background.Data.theFilter = SKColorMatrices.GetFader(0.5f);
+            }
             
             return _Background;
         }

@@ -14,12 +14,14 @@ namespace BASeTris.Theme.Block
     public abstract class CompositeBlockTheme : NominoTheme
     {
         Dictionary<String, NominoTheme> Composites = new Dictionary<string, NominoTheme>();
-
         public override void ApplyRandom(Nomino Group, IBlockGameCustomizationHandler GameHandler, TetrisField Field)
         {
             var AllThemes = GetAllThemes(); //get all the composite themes from the derived class
             if (AllThemes != null && AllThemes.Any()) //if any were specified...
-                TetrisGame.Choose(AllThemes, TetrisGame.StatelessRandomizer).ApplyRandom(Group, GameHandler, Field); //apply a random one.
+            {
+                var ChosenTheme = TetrisGame.Choose(AllThemes, TetrisGame.StatelessRandomizer);
+                ChosenTheme.ApplyRandom(Group, GameHandler, Field); //apply a random one.
+            }
         }
 
         public override void ApplyTheme(Nomino Group, IBlockGameCustomizationHandler GameHandler, TetrisField Field, ThemeApplicationReason Reason)
@@ -32,5 +34,41 @@ namespace BASeTris.Theme.Block
 
 
         protected Dictionary<String, NominoTheme> AppliedThemeByKeyDictionary = new Dictionary<string, NominoTheme>();
+    }
+
+    //helper class, basically takes in funcs and delegates to them to implement the derived class.
+
+    public class GenericCompositeBlockTheme : CompositeBlockTheme
+    {
+
+        public delegate PlayFieldBackgroundInfo GetBackgroundInfoFunc(TetrisField field, IBlockGameCustomizationHandler handler);
+        public delegate NominoTheme GetGroupThemeFunc(Nomino Group, IBlockGameCustomizationHandler GameHandler, TetrisField Field);
+        
+        NominoTheme[] _AllThemes = null;
+        GetBackgroundInfoFunc _BackgroundFunc = null;
+        GetGroupThemeFunc _GetGroupFunc = null;
+        readonly String _Name;
+
+
+        public GenericCompositeBlockTheme(String pName,NominoTheme[] AllThemes,GetBackgroundInfoFunc pGetBGInfo,GetGroupThemeFunc pGetGroupTheme)
+        {
+            _Name = _Name;
+            _AllThemes = AllThemes;
+            _BackgroundFunc = pGetBGInfo;
+            _GetGroupFunc = pGetGroupTheme;
+
+        }
+
+
+        public override string Name => _Name;
+
+        public override NominoTheme[] GetAllThemes()
+        {
+            return _AllThemes;
+        }
+
+        public override NominoTheme GetGroupTheme(Nomino Group, IBlockGameCustomizationHandler GameHandler, TetrisField Field) => _GetGroupFunc(Group,GameHandler,Field);
+        public override PlayFieldBackgroundInfo GetThemePlayFieldBackground(TetrisField Field, IBlockGameCustomizationHandler GameHandler) => _BackgroundFunc(Field, GameHandler);
+
     }
 }

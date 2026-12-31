@@ -330,7 +330,7 @@ namespace BASeTris.Rendering
         }
         public static void RandomPositionCalculator(ref float XPos, ref float YPos, float Height, int pCharacterNumber, int TotalCharacters, int Pass, float CharacterNumberModifier = 0.5f,float Radius = 1)
         {
-            double Angle = TetrisGame.StatelessRandomizer.NextDouble() * Math.PI;
+            double Angle = TetrisGame.StatelessRandomizer.NextDouble() * Math.PI*2;
 
             float NewYPos = (float)Math.Sin(Angle) * Radius;
             float NewXPos = (float)Math.Cos(Angle) * Radius;

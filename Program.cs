@@ -14,6 +14,7 @@ using System.Windows.Forms;
 using BASeCamp.BASeScores;
 using BASeCamp.Logging;
 using BASeTris.AI;
+using BASeTris.AssetManager;
 using BASeTris.Blocks;
 using BASeTris.Choosers;
 using BASeTris.GameStates.GameHandlers;
@@ -149,6 +150,12 @@ namespace BASeTris
         [STAThread]
         static void Main()
         {
+            //PictureAtlasRipper.RipPuyoSheet("T:\\puyopop_red_sheet.png", "T:\\puyo_red_rip", "puyoA");
+            //PictureAtlasRipper.RipPuyoSheet("T:\\puyopop_yellow_sheet.png", "T:\\puyo_yellow_rip", "puyoB",PictureAtlasRipper.YellowPalette);
+            //PictureAtlasRipper.RipPuyoSheet("T:\\puyopop_blue_sheet.png", "T:\\puyo_blue_rip", "puyoC",PictureAtlasRipper.BluePalette);
+            //PictureAtlasRipper.RipPuyoSheet("T:\\puyopop_green_sheet.png", "T:\\puyo_green_rip", "puyoD",PictureAtlasRipper.GreenPalette);
+            //PictureAtlasRipper.RipPuyoSheet("T:\\puyopop_purple_sheet.png", "T:\\puyo_purple_rip", "puyoE",PictureAtlasRipper.PurplePalette);
+            //return;
             //TestAI();
             //return;
             //Nomino MakeTester = new Tetromino_Y((a) => new LineSeriesBlock());
@@ -178,7 +185,7 @@ namespace BASeTris
                 null,
                 null,
                 null);
-
+            
             
             if (RunMode == StartMode.Mode_WinForms)
             {

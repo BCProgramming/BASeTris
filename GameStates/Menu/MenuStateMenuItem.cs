@@ -189,7 +189,8 @@ namespace BASeTris.GameStates.Menu
 
         public BCColor BackColor { get { return _BackColor; } set { _BackColor = value;  } }
 
-
+        public string BackgroundImageKey { get; set; } //= "basetris_menuitembar"; //if both BackColor and BackgroundImageKey are specified will recolor it to BackColor.
+        
 
         private BCColor _ShadowColor = Color.Gray;
         public BCColor ShadowColor { get { return _ShadowColor; } set { _ShadowColor = value; } }

@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Diagnostics;
 using BASeTris.GameStates.Menu;
 using BASeTris.BackgroundDrawers;
+using BASeTris.Theme;
 
 namespace BASeTris
 {
@@ -109,7 +110,7 @@ namespace BASeTris
         }
         public static Func<NominoTheme>[] GetVisualizationThemes()
         {
-            return new Func<NominoTheme>[] { ()=>new GameBoyPixelTheme(), ()=>new TetrisDXTheme(),()=>new TetrisDX_Mottled(),  () => new SNESTetris3Theme(), () => new GameBoyTetrominoTheme(), () => new SNESTetrominoTheme(), () => new NESTetrominoTheme(), () => new StandardTetrominoTheme(), () => new NESTetris2Theme(), () => new SNESTetris2Theme(), () => new GameBoyMottledTheme() };
+            return new Func<NominoTheme>[] { ()=>new GameBoyPixelTheme(), ()=>new TetrisDXTheme(),()=>new TetrisDX_Mottled(),  () => new SNESTetris3Theme(), () => new GameBoyTetrominoTheme(), () => new SNESTetrominoTheme(), () => new NESTetrominoTheme(), () => new StandardTetrominoTheme(), () => new NESTetris2Theme(), () => new SNESTetris2Theme(), () => new GameBoyMottledTheme(),()=>new PuyoPopTheme() };
         }
         public virtual ThemeImageProvider ThemeProvider { get; set; }
         public abstract String Name { get; }

@@ -215,7 +215,7 @@ namespace BASeTris
                 _Present.GameThread.Interrupt();
             if (_Present.InputThread != null)
             {
-                //_Present.InputThread.Abort();
+                _Present.InputThread.Interrupt();
             }
 
             //if (XInput.Wrapper.X.IsAvailable)
@@ -226,7 +226,6 @@ namespace BASeTris
             if (_Present.ai != null) _Present.ai.AbortAI();
             TetrisGame.Soundman.StopMusic();
             //this.Close();
-            GameWindow gw;
             
         }
 

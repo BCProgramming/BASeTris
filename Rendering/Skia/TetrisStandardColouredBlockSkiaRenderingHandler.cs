@@ -170,7 +170,7 @@ namespace BASeTris.Rendering.Skia
             return OperatingResult;
             
         }
-        public static SKImage OverlayImages(params SKImage[] Images)
+        public static SKImage OverlayImages(Size MaximumSize,params SKImage[] Images)
         {
             //first we need to find the largest size of the provided images.
 
@@ -180,7 +180,8 @@ namespace BASeTris.Rendering.Skia
                 if (Images[i].Width > MaxWidth) MaxWidth = Images[i].Width;
                 if (Images[i].Height > MaxHeight) MaxHeight = Images[i].Height;
             }
-
+            MaxWidth = Math.Min(MaxWidth, MaximumSize.Width);
+            MaxHeight = Math.Min(MaxHeight, MaximumSize.Height);
             using (SKBitmap skb = new SKBitmap(MaxWidth, MaxHeight, SKColorType.Rgba8888, SKAlphaType.Premul))
             {
                 using (SKCanvas OverlayCanvas = new SKCanvas(skb))

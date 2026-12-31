@@ -105,6 +105,10 @@ namespace BASeTris.Theme.Block
             return HandleBGCache(()=>new PlayFieldBackgroundInfo(TetrisGame.Imageman["background_5", 0.5f], Color.Transparent));
         }
     }
+
+    
+
+
     [HandlerTheme("Tengen Tetris", typeof(Tetris2Handler), typeof(DrMarioHandler), typeof(StandardTetrisHandler), typeof(NTrisGameHandler))]
     [ThemeDescription("Tetris Theme from Tengen Tetris on the NES")]
     public class NESTengenTetrisTheme : ConnectedImageBlockTheme
@@ -117,7 +121,7 @@ namespace BASeTris.Theme.Block
         Bitmap DarkImage;
         public override PlayFieldBackgroundInfo GetThemePlayFieldBackground(TetrisField Field, IBlockGameCustomizationHandler GameHandler)
         {
-            return HandleBGCache(()=> new PlayFieldBackgroundInfo(TetrisGame.Imageman["background_5", 0.5f], Color.Transparent));
+            return HandleBGCache(()=> new PlayFieldBackgroundInfo(TetrisGame.Imageman["background_3", 0.5f], Color.Transparent));
             
         }
     }

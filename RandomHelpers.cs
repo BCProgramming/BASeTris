@@ -68,7 +68,10 @@ namespace BASeTris
             }
             return sl.Select(iterator => iterator.Value);
         }*/
-
+        public T Select<T>(T[] items)
+        {
+            return Select(items, (from f in items select 1f).ToArray());
+        }
 
         public T Select<T>(T[] items, float[] Probabilities)
         {

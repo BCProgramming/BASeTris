@@ -1966,11 +1966,29 @@ X.Gamepad.GamepadButtons.RightStick
         private Dictionary<String, Icon> loadedicons = new Dictionary<string, Icon>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<String, MemoryStream> loadedIconStreams = new Dictionary<string, MemoryStream>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<String, SKBitmap> SkiaImages { get; set; } = new Dictionary<String, SKBitmap>(StringComparer.OrdinalIgnoreCase);
+        private Dictionary<String, SKImage> SkiaSKImages { get; set; } = new Dictionary<string, SKImage>(StringComparer.OrdinalIgnoreCase);
         public bool HasSKBitmap(String man_key)
         {
             return SkiaImages != null && (SkiaImages.ContainsKey(man_key) || loadedimages.ContainsKey(man_key));
 
 
+        }
+        public SKImage? GetSKImage(String man_key, float reductionfactor = 1)
+        {
+            String sFindKey = man_key + (reductionfactor == 1 ? "" : reductionfactor.ToString());
+            if (!SkiaSKImages.ContainsKey(sFindKey))
+            {
+                //if not present try grabbing and converting from SKBitmap set
+                SKBitmap? skb = this.GetSKBitmap(man_key, reductionfactor);
+                if (skb == null)
+                {
+                    DebugLogger.Log.WriteLine($"unable to locate key:{sFindKey}; returning null");
+                    return null;
+                }
+                SkiaSKImages.Add(sFindKey, SKImage.FromBitmap(skb));
+
+            }
+            return SkiaSKImages[sFindKey];
         }
         public SKBitmap? GetSKBitmap(String man_key, float reductionfactor = 1)
         {
